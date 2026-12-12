@@ -1,0 +1,222 @@
+<title>آزمایشگاه لمینگ</title>
+<meta name="claude:search" content="صفحه‌ی تعاملی فارسی برای یادگیری الگوریتم لمینگ مصنوعی (ALA): مقدمه‌ی تکاملی، شبیه‌سازی زنده‌ی ۳۰ لمینگ روی یک دره‌ی ریاضی، فرمول‌های LaTeX هر رفتار با توضیح ساده، نمودار انرژی و نتایج مقاله. روشن، راست‌چین، شبیه یک اسلاید وب یا نوت‌بوک آموزشی.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#fffbf3;--surface:#ffffff;--ink:#12263a;--muted:#5d7083;--line:#e6dcc8;--teal:#1fa89b;--deep:#1c6e8c;--orange:#f28c0f;--mint:#e3f4f1;--warm:#ffefd0;--blue:#5b8def;--grey:#9aa7b3;
+--fa:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c29;--surface:#16293a;--ink:#eaf2f7;--muted:#9db0c0;--line:#27405a;--teal:#3cc9bb;--deep:#6bb8d6;--orange:#ffa83a;--mint:#13363a;--warm:#3a2f17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c29;--surface:#16293a;--ink:#eaf2f7;--muted:#9db0c0;--line:#27405a;--teal:#3cc9bb;--deep:#6bb8d6;--orange:#ffa83a;--mint:#13363a;--warm:#3a2f17;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fa);font-size:17px;line-height:1.9;margin:0;padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.w{max-width:980px;margin-inline:auto}
+header{padding-block:56px 24px}
+.kick{font-size:14px;color:var(--deep);font-weight:600;letter-spacing:.02em}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.25;margin:.2em 0;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+h2{font-size:clamp(24px,3.6vw,34px);line-height:1.4;margin:0 0 .4em;font-weight:800;text-wrap:balance}
+h3{font-size:20px;margin:0 0 .2em}
+p{margin:.5em 0}
+section{padding-block:44px;border-top:1px solid var(--line)}
+.lead{font-size:19px;color:var(--muted);max-width:60ch}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--fa)}
+.tl{display:flex;gap:0;overflow-x:auto;padding-block:18px;margin-top:18px}
+.tl div{flex:1 0 128px;text-align:center;position:relative;padding-top:44px;font-size:14px;line-height:1.6}
+.tl div::before{content:"";position:absolute;top:19px;inset-inline:0;border-top:2px dashed var(--line)}
+.tl b{position:absolute;top:0;left:50%;transform:translateX(-50%);direction:ltr;background:var(--deep);color:#fff;border-radius:99px;padding:0 12px;font-size:13px;line-height:26px;font-family:var(--mono)}
+.tl div:last-child b{background:var(--orange)}
+.loop{background:var(--warm);border-radius:14px;padding:16px 20px;margin-top:20px;font-weight:600}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px var(--fa);border:0;border-radius:10px;padding:8px 16px;background:var(--teal);color:#06201d;cursor:pointer}
+button.sec{background:var(--mint);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+label{font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.stat{font-family:var(--mono);direction:ltr;text-align:left;font-size:15px}
+.leg{display:grid;grid-template-columns:auto 1fr auto;gap:6px 8px;font-size:14px;align-items:center}
+.leg i{width:12px;height:12px;border-radius:50%;display:block}
+.leg span:last-child{font-family:var(--mono)}
+.bar{height:10px;border-radius:9px;background:var(--mint);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.beh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:760px){.beh{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:0 12px;color:#fff;line-height:24px}
+.ex{background:var(--orange)}.ep{background:var(--teal)}
+.math{direction:ltr;overflow-x:auto;padding:10px 6px;margin:8px 0;background:var(--warm);border-radius:10px;text-align:center;font-size:1.15em}
+.math math{font-size:1.1em}
+.say{color:var(--muted);font-size:15.5px}
+pre{direction:rtl;background:var(--mint);border-radius:14px;padding:18px 22px;font:600 16px/2 var(--fa);overflow-x:auto;margin:16px 0}
+pre .c{color:var(--deep)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.res .card{text-align:center;padding:14px}
+.res b{display:block;font:800 30px var(--mono);color:var(--deep);direction:ltr}
+.res small{color:var(--muted)}
+.bars{margin-top:18px;display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:130px 1fr 52px;gap:10px;align-items:center;direction:ltr;font-size:14px}
+.bars span.t{height:18px;border-radius:6px;background:var(--deep)}
+.bars div:first-child span.t{background:var(--orange)}
+.note{font-size:14px;color:var(--muted);border-inline-start:4px solid var(--orange);padding-inline-start:12px;margin-top:14px}
+ol.steps li{margin:.4em 0}
+code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;background:var(--mint);padding:1px 6px;border-radius:6px;font-size:.88em}
+footer{padding-block:36px 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<div class="w">
+<header>
+  <div class="kick">یادداشت تعاملی · <span class="en">Artificial Lemming Algorithm</span></div>
+  <h1>وقتی موش‌های قطبی به ما <em>بهینه‌سازی</em> یاد می‌دهند</h1>
+  <p class="lead">همراه ارائه‌ی ۱۵ دقیقه‌ای. اینجا فرمول‌ها با LaTeX نوشته شده‌اند و الگوریتم را می‌توانید زنده اجرا کنید.</p>
+</header>
+
+<section id="evo">
+  <h2>اول، تکامل</h2>
+  <p>میلیاردها سال، طبیعت بدون هیچ نقشه‌ای و فقط با سه کار ساده ساخته است: <b>تنوع، رقابت، انتخاب</b>. مهندس‌ها گفتند: این یک الگوریتم است. از آن روز، هر چند سال یک الگوریتم تازه از یک جانور یا پدیده‌ی طبیعی الهام گرفته است.</p>
+  <div class="tl">
+    <div><b>1859</b>داروین<br>انتخاب طبیعی</div><div><b>1975</b>الگوریتم ژنتیک</div><div><b>1992</b>کلونی مورچگان</div><div><b>1995</b>ازدحام ذرات</div><div><b>1997</b>تکامل تفاضلی</div><div><b>2014</b>گرگ خاکستری</div><div><b>2025</b><strong>لمینگ مصنوعی</strong></div>
+  </div>
+  <div class="loop">چرخه‌ی مشترک همه‌ی آن‌ها: جمعیتی از جواب‌ها بساز ← بهترین‌ها را نگه دار ← با کمی تصادف جواب تازه بساز ← تکرار کن.</div>
+</section>
+
+<section id="lab">
+  <h2>آزمایشگاه: ۳۰ لمینگ دنبال عمیق‌ترین دره</h2>
+  <p>نقشه یک تابع ناهموار با دره‌های فراوان است (<span class="en">Rastrigin</span>). تیره‌تر یعنی عمیق‌تر. ستاره بهترین جایی است که لمینگ‌ها تا حالا پیدا کرده‌اند. دره‌ی اصلی در نقطه‌ی (۱٫۶ ، ‎−۱٫۱) است.</p>
+  <div class="lab">
+    <canvas id="cv" width="720" height="720" aria-label="شبیه‌سازی لمینگ‌ها"></canvas>
+    <div class="panel">
+      <div class="row"><button id="play">توقف</button><button class="sec" id="reset">اجرای دوباره</button></div>
+      <label for="spd">سرعت <span id="spdv" class="stat"></span></label><input id="spd" type="range" min="1" max="8" value="3">
+      <label for="seed">بذر تصادفی <span id="seedv" class="stat"></span></label><input id="seed" type="range" min="1" max="20" value="2">
+      <div class="stat" id="st"></div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="leg" id="leg"></div>
+    </div>
+  </div>
+  <p class="note">این یک پیاده‌سازی آموزشی ساده است و کد رسمی مقاله نیست. پذیرفتن حرکت فقط در صورت بهتر شدن، و سهم ۵۰/۵۰ غذایابی و فرار، در متن مقاله صریح نیامده و فرض من است. در غذایابی برای نمایش، اندازه‌ی گام را کوچک کرده‌ام. هر بذر یک اجرای نمونه است، نه میانگین عملکرد.</p>
+</section>
+
+<section id="beh">
+  <h2>چهار رفتار، چهار عملگر</h2>
+  <p>دو رفتار برای گشتن (اکتشاف) و دو رفتار برای دقیق شدن (بهره‌برداری). هر فرمول را اول با یک جمله بخوانید.</p>
+  <div class="beh">
+    <div class="card"><span class="tag ex">اکتشاف · ۳۰٪</span><h3>مهاجرت دوربرد</h3>
+      <div class="math" data-tex="Z_i(t+1)=Z_{best}+F\cdot BM\cdot\big[R\,(Z_{best}-Z_i)+(1-R)\,(Z_i-Z_a)\big]"></div>
+      <p class="say">از بهترین نقطه شروع کن، یک ترکیب تصادفی بین «برو سمت بهترین» و «از همسایه دور شو» بساز، و یک لرزش براونی اضافه کن.</p></div>
+    <div class="card"><span class="tag ex">اکتشاف · ۷۰٪</span><h3>حفر لانه</h3>
+      <div class="math" data-tex="Z_i(t+1)=Z_i+F\cdot L\cdot(Z_{best}-Z_b),\quad L=\mathrm{rand}\,(1+\sin\tfrac{t}{2})"></div>
+      <p class="say">در راستای تفاوت «بهترین» و یک همسایه‌ی تصادفی، با طول گامی که موج می‌زند، لانه‌ی تازه بکَن.</p></div>
+    <div class="card"><span class="tag ep">بهره‌برداری</span><h3>غذایابی</h3>
+      <div class="math" data-tex="Z_i(t+1)=Z_{best}+F\cdot spiral\cdot \mathrm{rand}\cdot Z_i,\quad spiral=r\,(\sin 2\pi r_1+\cos 2\pi r_2)"></div>
+      <p class="say">شعاع <span class="en">r</span> فاصله‌ی تو تا بهترین نقطه است؛ هرچه نزدیک‌تر، جست‌وجوی مارپیچی ریزتر.</p></div>
+    <div class="card"><span class="tag ep">بهره‌برداری</span><h3>فرار از شکارچی</h3>
+      <div class="math" data-tex="Z_i(t+1)=Z_{best}+F\cdot G\cdot \mathrm{L\acute{e}vy}\cdot(Z_{best}-Z_i),\quad G=2\Big(1-\tfrac{t}{T_{max}}\Big)"></div>
+      <p class="say">بیشتر گام‌ها ریزند و گاهی یک جهش بلند (پرواز لوی)؛ ضریب <span class="en">G</span> با زمان از ۲ به ۰ می‌رسد.</p></div>
+  </div>
+</section>
+
+<section id="energy">
+  <h2>انرژی: ترمز و گاز</h2>
+  <div class="math" data-tex="E(t)=4\cdot\arctan\!\Big(1-\tfrac{t}{T_{max}}\Big)\cdot\ln\!\Big(\tfrac{1}{\mathrm{rand}}\Big)"></div>
+  <p>انرژی اول بزرگ است و با زمان کوچک می‌شود، همیشه با کمی شانس. اگر <span class="en">E &gt; 1</span> لمینگ می‌گردد، وگرنه دقیق می‌شود. هر نقطه‌ی زیر انرژی یک لمینگ در یک تکرار از همین اجراست.</p>
+  <canvas id="en" width="900" height="300" aria-label="نمودار انرژی"></canvas>
+</section>
+
+<section id="code">
+  <h2>شبه‌کد</h2>
+<pre>۱. لمینگ‌ها را تصادفی در فضای جست‌وجو بپاش
+۲. تا پایان تکرارها، تکرار کن:
+   ۳. بهترین لمینگ را پیدا کن
+   ۴. برای هر لمینگ، انرژی را حساب کن
+   ۵. اگر انرژی زیاد است ← «بگرد»:  <span class="c">۳۰٪ مهاجرت، ۷۰٪ حفر لانه</span>
+   ۶. وگرنه ← «دقیق شو»:  <span class="c">غذایابی یا فرار از شکارچی</span>
+   ۷. موقعیت‌ها را در محدوده‌ی مسئله نگه دار
+۸. خروجی: بهترین جواب</pre>
+</section>
+
+<section id="res">
+  <h2>نتیجه‌ها</h2>
+  <p>میانگین رتبه‌ی فریدمن روی ۲۹ تابع محک، در ۱۰ بُعد (کمتر بهتر است). ALA در ۱۴ تابع از ۲۹ تابع بهترین بود.</p>
+  <div class="bars" id="bars"></div>
+  <div class="res">
+    <div class="card"><b>1.7241</b><small>۱۰ بُعد</small></div><div class="card"><b>2.1034</b><small>۳۰ بُعد</small></div>
+    <div class="card"><b>2.7241</b><small>۵۰ بُعد</small></div><div class="card"><b>2.9310</b><small>۱۰۰ بُعد</small></div>
+    <div class="card"><b>2.1667</b><small>مجموعه‌ی دوم، ۱۲ تابع</small></div>
+  </div>
+  <p class="note">محدودیت‌ها طبق مقاله: حساسیت به پارامتر، اول نبودن روی همه‌ی توابع، نبود ضمانت نظری، و شباهت ساختاری به PSO و DE. هیچ الگوریتمی روی همه‌ی مسئله‌ها بهترین نیست.</p>
+</section>
+
+<section id="vid">
+  <h2>ویدیوی کوتاه</h2>
+  <video controls preload="metadata" style="width:100%;border-radius:12px;border:1px solid var(--line)" src="video/ALA_video.mp4"></video>
+  <p class="note">ویدیو بدون صدا و یک نمونه‌ی انیمیشنی است. نسخه‌ی تعاملی همین شبیه‌سازی در بخش آزمایشگاه است.</p>
+</section>
+<section id="gh">
+  <h2>چطور این ارائه را روی GitHub بسازیم</h2>
+  <ol class="steps">
+    <li>یک مخزن بسازید، مثلاً <code>ala-talk</code>، و <code>index.html</code> همین صفحه را در آن بگذارید.</li>
+    <li>در <code>Settings → Pages</code> شاخه‌ی <code>main</code> را فعال کنید تا آدرس زنده بگیرید.</li>
+    <li>برای اسلاید مرحله‌به‌مرحله با LaTeX می‌توانید از <code>Marp</code> یا <code>reveal.js</code> هم استفاده کنید؛ فرمول‌ها با همان سینتکس <code>$...$</code> نوشته می‌شوند.</li>
+    <li>ویدیوی <code>ALA_video.mp4</code> را کنار فایل‌ها بگذارید و با یک تگ <code>video</code> نشان دهید.</li>
+  </ol>
+</section>
+<footer>منبع: Xiao, Cui, Abu Khurma, Castillo. <span class="en">Artificial lemming algorithm (ALA)</span>. Artificial Intelligence Review, 2025, 58:84.</footer>
+</div>
+<script>
+document.querySelectorAll('.math').forEach(e=>{try{e.innerHTML=katex.renderToString(e.dataset.tex,{output:'mathml',throwOnError:false})}catch(x){e.textContent=e.dataset.tex}});
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+// bars
+const bd=[['ALA',1.7241],['LSHADE-SPACMA',2.5172],['GAEFA-HK',4.1724],['LSHADE',4.3103],['DMO',6.8966],['DO',7.4828],['PSO',7.9655],['MFO',8.4138]];
+document.getElementById('bars').innerHTML=bd.map(([n,v])=>`<div><span>${n}</span><span class="t" style="width:${v/8.5*100}%"></span><span>${v.toFixed(2)}</span></div>`).join('');
+// ---- ALA demo ----
+const LB=-5.12,UB=5.12,CX=1.6,CY=-1.1,N=30,T=120;
+const f=(x,y)=>{const a=x-CX,b=y-CY;return 20+a*a+b*b-10*(Math.cos(2*Math.PI*a)+Math.cos(2*Math.PI*b))};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let rnd,Z,fit,best,bi,t,hist,playing=true,kinds,cnt,Epts;
+const col=['#9aa7b3','#f28c0f','#e0a800','#1fa89b','#5b8def'],nm=['جذب نشد','مهاجرت','حفر لانه','غذایابی','فرار'];
+const cv=document.getElementById('cv'),cx=cv.getContext('2d'),S=cv.width;
+const bg=document.createElement('canvas');bg.width=bg.height=S;
+(function(){const b=bg.getContext('2d'),im=b.createImageData(S,S),stops=[[15,110,145],[46,157,179],[111,205,195],[194,237,226],[255,241,214]];
+for(let j=0;j<S;j++)for(let i=0;i<S;i++){const x=LB+(UB-LB)*i/S,y=UB-(UB-LB)*j/S,v=Math.min(1,Math.log1p(f(x,y))/Math.log1p(80)),p=v*4,k=Math.min(3,p|0),u=p-k,o=(j*S+i)*4;
+for(let c=0;c<3;c++)im.data[o+c]=stops[k][c]*(1-u)+stops[k+1][c]*u;im.data[o+3]=255}b.putImageData(im,0,0)})();
+const px=x=>(x-LB)/(UB-LB)*S,py=y=>(UB-y)/(UB-LB)*S;
+const clip=v=>Math.max(LB,Math.min(UB,v));
+function randn(){return Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd())}
+function levy(){const b=1.5,s=Math.pow(gam(1+b)*Math.sin(Math.PI*b/2)/(gam((1+b)/2)*b*Math.pow(2,(b-1)/2)),1/b);return .01*(randn()*s)/Math.pow(Math.abs(randn()),1/b)}
+function gam(x){const g=7,c=[.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];x-=1;let a=c[0];const tt=x+g+.5;for(let i=1;i<g+2;i++)a+=c[i]/(x+i);return Math.sqrt(2*Math.PI)*Math.pow(tt,x+.5)*Math.exp(-tt)*a}
+function init(){const sd=+document.getElementById('seed').value;rnd=rng(sd*7919);Z=[];fit=[];for(let i=0;i<N;i++){const p=[LB+(UB-LB)*rnd(),LB+(UB-LB)*rnd()];Z.push(p);fit.push(f(...p))}
+bi=fit.indexOf(Math.min(...fit));t=0;kinds=new Array(N).fill(0);cnt=[0,0,0,0,0];Epts=[];draw();drawE()}
+function step(){t++;const E=[];bi=fit.indexOf(Math.min(...fit));const zb=Z[bi].slice();cnt=[0,0,0,0,0];
+for(let i=0;i<N;i++){const e=4*Math.atan(1-t/T)*Math.log(1/Math.max(rnd(),1e-12));E.push(e);const F=rnd()<.5?1:-1;let n=[0,0],k;
+ const a=(Math.random()*0|0)+Math.floor(rnd()*N),b=Math.floor(rnd()*N);
+ if(e>1){ if(rnd()<.3){k=1;const R=rnd();for(let d=0;d<2;d++)n[d]=zb[d]+F*randn()*(R*(zb[d]-Z[i][d])+(1-R)*(Z[i][d]-Z[a][d]))}
+  else{k=2;const L=rnd()*(1+Math.sin(t/2));for(let d=0;d<2;d++)n[d]=Z[i][d]+F*L*(zb[d]-Z[b][d])}}
+ else{ if(rnd()<.5){k=3;const r=Math.hypot(zb[0]-Z[i][0],zb[1]-Z[i][1]),sp=r*(Math.sin(2*Math.PI*rnd())+Math.cos(2*Math.PI*rnd()));for(let d=0;d<2;d++)n[d]=zb[d]+F*sp*rnd()*Z[i][d]*0.15}
+  else{k=4;const G=2*(1-t/T);for(let d=0;d<2;d++)n[d]=zb[d]+F*G*levy()*(zb[d]-Z[i][d])}}
+ n=n.map(clip);const fn=f(...n);if(fn<fit[i]){Z[i]=n;fit[i]=fn;kinds[i]=k}else kinds[i]=0;cnt[k]++}
+Epts.push(E);bi=fit.indexOf(Math.min(...fit))}
+function draw(){cx.drawImage(bg,0,0);for(let i=0;i<N;i++){cx.beginPath();cx.arc(px(Z[i][0]),py(Z[i][1]),9,0,7);cx.fillStyle=col[kinds[i]];cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke()}
+ const[b0,b1]=Z[bi];cx.fillStyle='#12263a';cx.font='34px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('★',px(b0),py(b1));
+ document.getElementById('st').textContent='iter '+t+' / '+T+'   best '+fit[bi].toFixed(4);
+ const tot=N;document.getElementById('bar').innerHTML=col.map((c,k)=>`<i style="background:${c};width:${cnt[k]/tot*100}%"></i>`).join('');
+ document.getElementById('leg').innerHTML=nm.map((n,k)=>`<i style="background:${col[k]}"></i><span>${n}</span><span>${cnt[k]}</span>`).join('')}
+const ec=document.getElementById('en'),ex=ec.getContext('2d');
+function drawE(){const W=ec.width,H=ec.height,cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--muted'),ln=cs.getPropertyValue('--line');ex.clearRect(0,0,W,H);
+ const m=40,ymax=8,X=i=>m+(W-m-10)*i/T,Y=v=>H-24-(H-34)*Math.min(v,ymax)/ymax;
+ ex.strokeStyle=ln;ex.lineWidth=1;for(let v=0;v<=8;v+=2){ex.beginPath();ex.moveTo(m,Y(v));ex.lineTo(W-10,Y(v));ex.stroke();ex.fillStyle=ink;ex.font='13px monospace';ex.textAlign='right';ex.fillText(v,m-6,Y(v)+4)}
+ ex.setLineDash([6,5]);ex.strokeStyle='#f28c0f';ex.beginPath();ex.moveTo(m,Y(1));ex.lineTo(W-10,Y(1));ex.stroke();ex.setLineDash([]);
+ Epts.forEach((E,i)=>E.forEach(e=>{ex.fillStyle=e>1?'#f28c0f':'#1fa89b';ex.globalAlpha=.7;ex.fillRect(X(i+1)-1.5,Y(e)-1.5,3,3)}));ex.globalAlpha=1;
+ ex.fillStyle=ink;ex.textAlign='left';ex.fillText('E = 1',m+6,Y(1)-6);ex.textAlign='center';ex.fillText('t',W/2,H-4)}
+let last=0;function loop(ts){requestAnimationFrame(loop);const sp=+document.getElementById('spd').value;if(!playing||t>=T||ts-last<1000/(sp*5))return;last=ts;step();draw();drawE()}
+const $=id=>document.getElementById(id);
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'توقف':'ادامه'};
+$('reset').onclick=()=>{init();playing=true;$('play').textContent='توقف'};
+$('spd').oninput=()=>{$('spdv').textContent=$('spd').value+'×'};$('seed').oninput=()=>{$('seedv').textContent=fa($('seed').value);init()};
+$('spdv').textContent='3×';$('seedv').textContent=fa(2);
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>drawE());
+init();requestAnimationFrame(loop);
+</script>
