@@ -8,7 +8,7 @@
 ارائه‌دهنده: علیرضا سعیدی · استاد راهنما: دکتر بصیری · نیم‌سال پاییز ۲۰۲۶
 
 مقاله‌ی مرجع: Xiao, Cui, Abu Khurma, Castillo. *Artificial lemming algorithm (ALA)*. Artificial Intelligence Review, 2025, 58:84.
-
+سایت بازی : https://lemmingalgogame.alirezasaidi13802001.workers.dev/
 ## ویدیو
 
 ![پیش‌نمایش شبیه‌سازی](video/ALA_preview.gif)
